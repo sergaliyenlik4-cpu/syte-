@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Айару туралы жеке веб-сайт">
+<title>Басты бет | Айару</title>
+<style>
+:root{--ink:#17251d;--green:#1f5b3a;--green-light:#dce8dc;--gold:#caa85c;--paper:#f7f5ee;--white:#fffef9;--muted:#687168;--line:#dcded5;--shadow:0 18px 50px rgba(23,37,29,.09)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:"Segoe UI",Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--green);text-decoration:none}
+a:hover{text-decoration:underline}
+img,video{display:block;max-width:100%}
+
+.js .page{display:none}
+.js .page.active{display:block}
+
+.header{align-items:center;background:rgba(247,245,238,.94);border-bottom:1px solid var(--line);display:grid;gap:28px;grid-template-columns:auto 1fr auto;padding:16px 5.5%;position:sticky;top:0;z-index:20;backdrop-filter:blur(14px)}
+.logo{align-items:center;color:var(--ink);display:flex;font-family:Georgia,"Times New Roman",serif;font-size:3rem;font-weight:700;gap:14px;line-height:1;text-decoration:none}
+.logo-text{color:var(--ink)}
+.logo-symbol{display:flex;align-items:center;gap:12px;height:48px;width:110px}
+.logo-leaf{background:var(--green);border-radius:62% 52% 58% 44%;height:48px;transform:rotate(-8deg);width:48px}
+.logo-crescent{background:var(--gold);border-radius:100% 0 0 100%;height:36px;overflow:hidden;position:relative;width:18px}
+.logo-crescent::after{background:rgba(247,245,238,.94);border-radius:50%;content:"";height:36px;left:8px;position:absolute;top:0;width:25px}
+.logo img{height:64px;max-width:310px;width:310px}
+nav{justify-self:end}
+nav ul{align-items:center;display:flex;gap:4px;list-style:none}
+nav a{border-radius:999px;color:#465047;display:block;font-size:.91rem;font-weight:700;padding:9px 13px;transition:180ms ease}
+nav a:hover,nav a.active{background:var(--green-light);color:var(--green);text-decoration:none}
+.btn{border:1px solid transparent;border-radius:999px;display:inline-flex;font-size:.92rem;font-weight:800;justify-content:center;margin:6px 8px 6px 0;padding:11px 21px;transition:180ms ease}
+.btn:hover{box-shadow:0 10px 24px rgba(31,91,58,.13);text-decoration:none;transform:translateY(-2px)}
+.btn-gold{background:var(--green);color:var(--white)}
+.btn-gold:hover{background:#17482d;color:var(--white)}
+.btn-outline{background:transparent;border-color:#abb8ad;color:var(--green)}
+#burger,.burger{display:none}
+
+.marquee{background:var(--ink);color:#edf1e9;font-size:.76rem;letter-spacing:.12em;overflow:hidden;padding:7px 0;text-transform:uppercase;white-space:nowrap}
+.marquee-track{animation:scroll 34s linear infinite;display:inline-block}
+.marquee-track span{padding-right:3rem}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+main{min-height:65vh}
+.hero{align-items:center;display:grid;gap:7%;grid-template-columns:1.08fr .92fr;margin:auto;max-width:1240px;min-height:560px;padding:72px 5.5% 78px;position:relative}
+.hero::after{border:1px solid var(--line);border-radius:50%;content:"";height:280px;left:47%;opacity:.7;position:absolute;top:80px;width:280px;z-index:-1}
+.eyebrow{color:var(--green);display:inline-flex;font-size:.77rem;font-weight:800;letter-spacing:.16em;margin-bottom:16px;text-transform:uppercase}
+.eyebrow::before{background:var(--gold);content:"";height:2px;margin:10px 12px 0 0;width:32px}
+.hero h1,.page-title h1,.section h2{font-family:Georgia,"Times New Roman",serif;font-weight:700;letter-spacing:-.035em}
+.hero h1{font-size:clamp(3.1rem,6vw,5.7rem);line-height:.98;margin-bottom:24px;max-width:720px}
+.hero h1 em{color:var(--green);font-style:italic;font-weight:400}
+.hero p{color:var(--muted);font-size:1.08rem;margin-bottom:22px;max-width:560px}
+.hero-photo{aspect-ratio:4/5;margin:auto;max-height:460px;max-width:368px;position:relative;width:90%}
+.hero-photo::before{border:1px solid rgba(202,168,92,.75);border-radius:48% 48% 8px 8px;content:"";inset:-12px 12px 12px -12px;position:absolute}
+.ring{display:none}
+.hero-photo img{border:8px solid var(--white);border-radius:48% 48% 8px 8px;box-shadow:var(--shadow);height:100%;object-fit:contain;position:relative;width:100%}
+.section{margin:auto;max-width:1240px;padding:58px 5.5%}
+.section+.section{border-top:1px solid var(--line)}
+.section h2{font-size:clamp(2rem,4vw,3.1rem);line-height:1.1;margin-bottom:22px}
+.lead{color:var(--muted);font-size:1.08rem;margin-bottom:32px;max-width:760px}
+.page-title{border-bottom:1px solid var(--line);margin:auto;max-width:1240px;padding:66px 5.5% 48px;text-align:left}
+.page-title h1{font-size:clamp(2.7rem,6vw,5rem);line-height:1.02;margin:2px 0 16px;max-width:850px}
+.page-title p{color:var(--muted);font-size:1.08rem}
+.cards{display:grid;gap:18px;grid-template-columns:repeat(3,1fr)}
+.cards.four{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--white);border:1px solid var(--line);border-radius:4px 28px 4px 4px;color:var(--ink);display:block;padding:26px;transition:220ms ease}
+.family-members{grid-template-columns:repeat(3,1fr)}
+.family-member{padding:16px}
+.family-member img{aspect-ratio:4/3;border-radius:8px 20px 8px 8px;height:auto;margin-bottom:16px;object-fit:cover;width:100%}
+a.card:hover,.card:hover{border-color:#b9c7bb;box-shadow:var(--shadow);text-decoration:none;transform:translateY(-5px)}
+.card .icon{font-size:2.2rem;margin-bottom:14px}
+.card h3{font-family:Georgia,"Times New Roman",serif;font-size:1.35rem;margin-bottom:8px}
+.card p{color:var(--muted);margin-bottom:8px}
+.gallery{display:grid;gap:18px;grid-template-columns:repeat(2,1fr)}
+.gallery.three{grid-template-columns:repeat(3,1fr)}
+figure{background:var(--white);border:1px solid var(--line);border-radius:4px 24px 4px 4px;overflow:hidden;padding:12px;transition:220ms ease}
+figure:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
+figure img{aspect-ratio:4/3;height:300px;object-fit:contain;width:100%}
+figcaption{font-family:Georgia,"Times New Roman",serif;font-size:1.05rem;font-weight:700;padding:14px 18px}
+.certificate-gallery{gap:24px;max-width:900px}
+.certificate-gallery figure{background:linear-gradient(145deg,var(--white),#eef3ec);border:1px solid #d3dccf;border-radius:16px;box-shadow:0 14px 35px rgba(23,37,29,.08);padding:16px}
+.certificate-gallery figure:hover{transform:translateY(-6px)}
+.certificate-gallery img{height:280px;object-fit:cover}
+.certificate-gallery figcaption{color:var(--green);padding:12px 4px 2px;text-align:center}
+video{background:#111;border:1px solid var(--line);border-radius:4px 24px 4px 4px;margin:0;max-height:420px;max-width:560px;width:100%}
+.note{color:var(--muted);font-size:.9rem;margin-top:12px}
+code{background:var(--green-light);border-radius:4px;color:var(--green);padding:2px 7px}
+.checks{display:grid;gap:10px;list-style:none;max-width:760px}
+.checks li{background:var(--white);border:1px solid var(--line);border-radius:4px;padding:15px 18px 15px 48px;position:relative}
+.checks li::before{color:var(--gold);content:"✓";font-weight:900;left:18px;position:absolute}
+.contact-grid{display:grid;gap:18px;grid-template-columns:repeat(2,1fr)}
+.contact-grid .card{min-height:210px}
+.contact-grid .card .btn{margin:3px 8px 3px 0;min-width:120px}
+.footer{align-items:center;background:var(--ink);color:#c7cec8;display:flex;justify-content:space-between;margin-top:30px;padding:32px 5.5%}
+.footer a{color:#edf1e9}
+
+@media (max-width:1050px){
+  .header{grid-template-columns:auto 1fr}
+  .header-btn{display:none}
+  nav a{padding-inline:9px}
+  .cards.four{grid-template-columns:repeat(2,1fr)}
+  .family-members{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:760px){
+  .header{gap:12px;grid-template-columns:1fr auto;padding:13px 5%}
+  .logo img{height:52px;max-width:250px;width:250px}
+  .burger{color:var(--green);cursor:pointer;display:block;font-size:1.55rem;grid-column:2;line-height:1}
+  nav{background:var(--white);border-bottom:1px solid var(--line);box-shadow:0 18px 30px rgba(23,37,29,.08);display:none;left:0;padding:12px 5%;position:absolute;right:0;top:100%}
+  nav ul{align-items:stretch;flex-direction:column}
+  nav a{padding:11px 12px}
+  #burger:checked~nav{display:block}
+  .hero{gap:38px;grid-template-columns:1fr;padding-block:52px}
+  .hero::after{display:none}
+  .hero-photo{max-width:330px}
+  .hero h1{font-size:clamp(2.8rem,15vw,4.2rem)}
+  .cards,.cards.four,.family-members,.gallery,.gallery.three,.contact-grid{grid-template-columns:1fr}
+  .page-title{padding-block:48px 36px}
+  .page-title h1{font-size:clamp(2.5rem,13vw,4rem)}
+  .footer{align-items:flex-start;flex-direction:column;gap:10px}
+  .footer p:last-child{line-height:2}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .marquee-track{animation:none}
+  *{transition-duration:.01ms!important}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="header">
+  <a class="logo" href="#home" aria-label="Аяру Майрамова"><img alt="Аяру Майрамова"></a>
+  <input type="checkbox" id="burger"><label for="burger" class="burger">☰</label>
+  <nav><ul>
+    <li><a href="#home" data-nav="home">Басты бет</a></li>
+    <li><a href="#family" data-nav="family">Менің отбасым</a></li>
+    <li><a href="#interests" data-nav="interests">Қызығушылықтарым</a></li>
+    <li><a href="#achievements" data-nav="achievements">Жетістіктерім</a></li>
+    <li><a href="#contact" data-nav="contact">Байланыс</a></li>
+  </ul></nav>
+  <a class="btn btn-gold header-btn" href="#contact">Хабарласу</a>
+</header>
+
+<div class="marquee"><div class="marquee-track"><span>✦ Менің жеке веб-сайтыма қош келдіңіз! ✦ Мен туралы, отбасым, қызығушылықтарым және жетістіктерім ✦ Welcome to my personal website ✦ Менің жеке веб-сайтыма қош келдіңіз! ✦ Мен туралы, отбасым, қызығушылықтарым және жетістіктерім ✦ Welcome to my personal website </span></div></div>
+
+<main>
+
+<div class="page" id="page-home" data-title="Басты бет">
+  <section class="hero">
+    <div class="hero-text">
+      <span class="eyebrow">Таныстыру</span>
+      <h1>Сәлем!<br>Мен <em>Айару</em></h1>
+      <p>Мен — студентпін. Бұл сайтта менің отбасым, қызығушылықтарым, жетістіктерім және байланыс ақпаратым туралы танысасыз.</p>
+      <a class="btn btn-gold" href="#contact">Хабарласу</a>
+      <a class="btn btn-outline" href="#family">Отбасыммен танысу</a>
+    </div>
+    <div class="hero-photo"><div class="ring"></div><img alt="Менің фотосуретім"></div>
+  </section>
+  <section class="section">
+    <span class="eyebrow">Қысқаша таныстыру</span>
+    <h2>Мен туралы</h2>
+    <p class="lead">Менің атым — Айару. Мен Алматыда тұрамын және МИТУ Университетінде био-технология мамандығында оқимын.</p>
+    <div class="cards">
+      <a class="card" href="#family"><div class="icon">👨‍👩‍👧</div><h3>Менің отбасым</h3><p>Ата-анам, бауырларым және отбасылық суреттер.</p></a>
+      <a class="card" href="#interests"><div class="icon">🎨</div><h3>Қызығушылықтарым</h3><p>Хобби және сүйікті іс-әрекеттерім.</p></a>
+      <a class="card" href="#achievements"><div class="icon">🏆</div><h3>Жетістіктерім</h3><p>Марапаттар мен сертификаттар.</p></a>
+    </div>
+  </section>
+  <section class="section">
+    <span class="eyebrow">Видео</span>
+    <h2>Менің бейнем</h2>
+    <video controls preload="metadata"><source src="video/intro.mp4" type="video/mp4">Браузеріңіз бейнені қолдамайды.</video>
+  </section>
+</div>
+
+<div class="page" id="page-family" data-title="Менің отбасым">
+  <section class="page-title"><span class="eyebrow">Менің отбасым</span><h1>Отбасым — менің тірегім</h1><p>Отбасым – мен үшін ең қымбат жандар. Отбасымызда алты адам бар: әкем, анам, мен және үш бауырым.</p></section>
+  <section class="section">
+    <h2>Отбасым туралы</h2>
+    <p class="lead">Мен отбасымда үлкен баламын. Сондықтан інілерім мен сіңіліме қамқор болуға тырысамын. Ата-анам бізге әрдайым қолдау көрсетіп, жақсы тәрбие беріп келеді. Мен отбасымды қатты жақсы көремін және оларды әрдайым мақтан тұтамын. ❤️</p>
+    <div class="gallery">
+      <figure><img alt="Отбасылық фото"><figcaption>Біздің отбасы</figcaption></figure>
+      <figure><img alt="Біздің үй"><figcaption>Біздің үй</figcaption></figure>
+    </div>
+  </section>
+  <section class="section">
+    <h2>Отбасы мүшелері</h2>
+    <div class="cards family-members">
+      <div class="card family-member"><img alt="Әбдікаликов Ербол"><h3>Әбдікаликов Ербол</h3><p>Әкем<br>Туған күні: 21.11.1987</p></div>
+      <div class="card family-member"><img alt="Қилыбаева Сәуле"><h3>Қилыбаева Сәуле</h3><p>Анам<br>Туған күні: 16.04.1987</p></div>
+      <div class="card family-member"><img alt="Майрамова Айару"><h3>Майрамова Айару</h3><p>Мен — отбасында үлкенмін<br>Туған күні: 12.06.2009</p></div>
+      <div class="card family-member"><img alt="Майрамов Әнуар"><h3>Майрамов Әнуар</h3><p>Інім<br>Туған күні: 14.04.2011</p></div>
+      <div class="card family-member"><img alt="Майрам Дінмұхаммед"><h3>Майрам Дінмұхаммед</h3><p>Інім<br>Туған күні: 20.06.2014</p></div>
+      <div class="card family-member"><img alt="Майram Айкөркем"><h3>Майram Айкөркем</h3><p>Сіңілім<br>Туған күні: 19.01.2018</p></div>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-interests" data-title="Қызығушылықтарым">
+  <section class="page-title"><span class="eyebrow">Менің қызығушылықтарым</span><h1>Мені не қызықтырады?</h1><p>Бос уақытымда не істейтінім және неден ләззат алатыным туралы.</p></section>
+  <section class="section">
+    <h2>Сүйікті іс-әрекеттерім</h2>
+    <ul class="checks">
+      <li>Кітап оқу және жаңа нәрсе үйрену</li>
+      <li>Достарыммен серуендеу</li>
+      <li>Музыка тыңдау</li>
+      <li>Атпен серуендеу</li>
+    </ul>
+  </section>
+</div>
+
+<div class="page" id="page-achievements" data-title="Жетістіктерім">
+  <section class="page-title"><span class="eyebrow">Менің жетістіктерім</span><h1>Жетістіктер мен марапаттар</h1><p>Еңбектің жемісі — міне, менің нәтижелерім.</p></section>
+  <section class="section">
+    <h2>Марапаттар</h2>
+    <div class="cards">
+      <div class="card"><div class="icon">🥇</div><h3>2025 — Жүлделі орын</h3><p>Мектепішілік ақпараттық технологиялар жарысы</p></div>
+      <div class="card"><div class="icon">🥈</div><h3>2024 — Екінші орын</h3><p>Шығармашылық жобалар байқауы</p></div>
+      <div class="card"><div class="icon">🎖️</div><h3>Алғыс хат</h3><p>Қоғамдық іс-шараларға белсенді қатысқаны үшін</p></div>
+    </div>
+  </section>
+  <section class="section">
+    <h2>Сертификаттар</h2>
+    <div class="gallery certificate-gallery">
+      <figure><img alt="Сертификат"><figcaption>Сертификат 2025</figcaption></figure>
+    </div>
+  </section>
+</div>
+
+<div class="page" id="page-contact" data-title="Байланыс">
+  <section class="page-title"><span class="eyebrow">Байланыс</span><h1>Менімен байланыс</h1></section>
+  <section class="section">
+    <div class="contact-grid">
+      <div class="card">
+        <h3>Байланыс</h3>
+        <p>📞 Телефон: <a href="tel:+77053446441">+7 705 344 6441</a></p>
+      </div>
+      <div class="card">
+        <h3>Әлеуметтік желілер</h3>
+        <p><a class="btn btn-outline" href="https://www.instagram.com/lllmm.ak/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener">Instagram</a></p>
+        <p><a class="btn btn-outline" href="https://t.me/+77053446441" target="_blank" rel="noopener">Telegram</a></p>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<script>
+(function(){
+  document.querySelectorAll('img[data-ph]').forEach(function(img){
+    var t = img.getAttribute('data-ph').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">'
+      + '<rect width="800" height="600" fill="#dce8dc"/>'
+      + '<circle cx="400" cy="250" r="70" fill="#1f5b3a" opacity=".25"/>'
+      + '<rect x="300" y="340" width="200" height="110" rx="55" fill="#1f5b3a" opacity=".25"/>'
+      + '<text x="400" y="520" text-anchor="middle" font-family="Georgia,serif" font-size="34" fill="#1f5b3a">' + t + '</text></svg>';
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+  });
+
+  var pages = ['home','family','interests','achievements','contact'];
+  function show(){
+    var id = (location.hash || '#home').slice(1);
+    if (pages.indexOf(id) === -1) id = 'home';
+    pages.forEach(function(p){
+      document.getElementById('page-' + p).classList.toggle('active', p === id);
+    });
+    document.querySelectorAll('nav a[data-nav]').forEach(function(a){
+      a.classList.toggle('active', a.dataset.nav === id);
+    });
+    document.title = document.getElementById('page-' + id).dataset.title + ' | Айару';
+    document.getElementById('burger').checked = false;
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', show);
+  show();
+})();
+</script>
+</body>
+</html>
